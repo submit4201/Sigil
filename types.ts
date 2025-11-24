@@ -112,6 +112,11 @@ export interface JournalEntry {
   linkedCard?: DrawnCard;
 }
 
+export type Message = {
+  sender: 'user' | 'ai';
+  text: string;
+};
+
 export interface SavedReading {
   id: string;
   date: string;
@@ -120,7 +125,7 @@ export interface SavedReading {
   positions: string[];
   cards: DrawnDivinationCard[];
   title: string;
-  aiSummary: string;
+  chatHistory: Message[];
   userNotes: string;
 }
 
@@ -129,7 +134,7 @@ export interface DailyDrawRecord {
   drawnCard: DrawnCard;
 }
 
-export type Page = 'Daily' | 'Readings' | 'Journal' | 'Guide' | 'Progress' | 'Profile' | 'Onboarding';
+export type Page = 'Daily' | 'Readings' | 'Journal' | 'Guide' | 'Progress' | 'Profile' | 'Onboarding' | 'Settings';
 
 // Numerology specific types
 export interface CosmicNumber {
@@ -149,7 +154,6 @@ export interface Challenge {
   number: number;
   theme: string;
   description: string;
-  // FIX: Added missing ageRange property to the Challenge interface.
   ageRange: string;
 }
 
